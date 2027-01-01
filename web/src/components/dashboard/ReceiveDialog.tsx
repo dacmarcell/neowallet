@@ -40,6 +40,7 @@ export function ReceiveDialog({
   const [receivePending, setReceivePending] = useState(false);
 
   const handleCopy = async () => {
+    if (!receiveLink) return;
     try {
       await navigator.clipboard.writeText(receiveLink);
       setLinkCopied(true);

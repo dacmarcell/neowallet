@@ -67,7 +67,9 @@ export function TransferDialog({
         setSuggestions(results);
         setShowSuggestions(results.length > 0);
       } catch (e) {
-        setSearchError(e.message);
+        setSearchError(
+          e instanceof Error ? e.message : "Erro ao buscar usuários",
+        );
         setSuggestions([]);
       }
     },

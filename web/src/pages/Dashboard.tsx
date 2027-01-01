@@ -81,7 +81,7 @@ export default function Dashboard() {
     window.location.href = "/";
   };
 
-  const manageReceiveToken = async () => {
+  const manageReceiveToken = async (token: string) => {
     try {
       const response = await walletService.decryptReceiveLink(token);
       if (!response.data.is_link_valid) {
@@ -107,7 +107,7 @@ export default function Dashboard() {
 
   useEffect(() => {
     if (token) {
-      manageReceiveToken();
+      manageReceiveToken(token);
     }
   }, [token]);
 
