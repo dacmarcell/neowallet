@@ -6,7 +6,12 @@ import { Input } from "../ui/Input";
 import { Label } from "../ui/Label";
 import { api } from "../../lib/api";
 
-export default function SignUpForm() {
+interface Props {
+  /** Conta criada, mas sem login automático: falta a pessoa entrar. */
+  onSuccess: () => void;
+}
+
+export default function SignUpForm({ onSuccess }: Props) {
   const [form, setForm] = useState({
     name: "",
     username: "",
@@ -47,7 +52,7 @@ export default function SignUpForm() {
         if (result.success) {
           navigate("/dashboard");
         } else {
-          navigate("/auth");
+          onSuccess();
         }
       } else {
         setError("Erro ao criar conta");
